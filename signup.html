@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student and Senior Sign-Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p><a href="./">&larr; Back to project</a></p>
+<h1>Student and Senior Sign-Up</h1>
+<p>Sign up students and seniors, match them by the days they are free, and check in at the end of each week to see how each senior is doing.</p>
+<p class="note">Sign-ups and check-ins are saved to a shared Google Sheet, so everyone using this page sees the same list. Anyone with this link can see the names entered, so only add first names and a contact you are comfortable sharing.</p>
+<p class="note" id="status"></p>
+<button class="alt" id="refresh">Refresh list</button>
+
+<h2>1. Sign up</h2>
+<form id="f">
+<div class="inline"><label><input type="radio" name="role" value="Student" checked> Student</label><label><input type="radio" name="role" value="Senior"> Senior</label></div>
+<label for="name">Name</label><input id="name" required>
+<label for="contact">Phone or email (optional)</label><input id="contact">
+<label for="mode">Prefers</label>
+<select id="mode"><option>Visit</option><option>Phone call</option><option>Either</option></select>
+<label>Days available</label>
+<div class="days" id="days"></div>
+<button>Add person</button>
+</form>
+<table id="people"></table>
+
+<h2>2. Matches</h2>
+<p class="note">Each senior is paired with the free student who shares the most available days and a matching visit or call preference.</p>
+<button id="match">Match everyone</button>
+<table id="pairs"></table>
+
+<h2>3. End-of-week check-in</h2>
+<p class="note">Ask each senior: "How have you been feeling this week, from 1 (very lonely) to 5 (not lonely at all)?"</p>
+<form id="c">
+<label for="cs">Senior</label><select id="cs"></select>
+<label for="cw">Week number</label><input id="cw" type="number" min="1" value="1">
+<label for="cr">Rating (1-5)</label><select id="cr"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="cn">Notes (optional)</label><input id="cn">
+<button>Save check-in</button>
+</form>
+
+<h2>4. Results</h2>
+<div id="res"><p class="note">No check-ins yet.</p></div>
+<button class="alt" id="csv">Download data (CSV)</button>
+
+<footer>Parker Jefferson</footer>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
